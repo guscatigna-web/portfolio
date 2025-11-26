@@ -1,0 +1,238 @@
+/* ============================================================
+   ARQUIVO: css/style.css
+   ORGANIZAÇÃO: Globais > Tipografia > Componentes > Layout > Específicos
+   ============================================================ */
+
+/* =========================================
+   1. CONFIGURAÇÕES GLOBAIS E RESET
+   (Definições base para todo o site)
+   ========================================= */
+body {
+    /* Define a família de fontes. Se a primeira falhar, tenta a próxima */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    background-color: #ffffff; /* Cor de fundo geral do site */
+    color: #333;               /* Cor padrão do texto (Cinza escuro para leitura confortável) */
+    margin: 0;                 /* Remove margens padrão do navegador */
+    padding: 0;                /* Remove preenchimentos padrão */
+}
+/* Transição entre temas */
+body.com-transicao {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.com-transicao main,
+body.com-transicao header,
+body.com-transicao footer {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* =========================================
+   2. TIPOGRAFIA E LISTAS
+   (Como textos e listas se comportam por padrão)
+   ========================================= */
+h1 {
+    margin-top: 15px;
+    font-size: 2.5rem; /* 2.5x o tamanho padrão (aprox. 40px) */
+}
+
+h2 {
+    color: #2c3e50;          /* Azul escuro */
+    border-bottom: 2px solid #e74c3c; /* Linha vermelha decorativa abaixo do título */
+    padding-bottom: 10px;    /* Espaço entre o texto e a linha */
+    margin-bottom: 20px;     /* Espaço entre a linha e o próximo elemento */
+}
+
+p {
+    line-height: 1.6; /* Altura da linha (1.6x a fonte) para melhorar legibilidade */
+}
+
+ul {
+    list-style-type: none; /* Remove as "bolinhas" (bullets) originais da lista */
+    padding: 0;            /* Remove o recuo esquerdo padrão da lista */
+}
+
+li {
+    background-color: #ecf0f1;      /* Fundo cinza claro para cada item */
+    margin-bottom: 10px;            /* Separação entre os itens */
+    padding: 10px 15px;             /* "Gordurinha" interna para o texto não colar na borda */
+    border-left: 5px solid #3498db; /* Barra lateral azul decorativa */
+    border-radius: 4px;             /* Arredonda levemente os cantos */
+}
+
+/* =========================================
+   3. COMPONENTES REUTILIZÁVEIS
+   (Elementos usados em várias partes: Botões, Inputs)
+   ========================================= */
+
+/* --- Botão Padrão --- */
+.botao {
+    background-color: #e74c3c; /* Vermelho base */
+    color: rgb(255, 255, 255); /* Texto branco */
+    border: none;              /* Remove borda padrão feia */
+    padding: 10px 20px;        /* Tamanho do botão */
+    border-radius: 5px;        /* Cantos arredondados */
+    cursor: pointer;           /* Transforma o cursor em "mãozinha" */
+    font-weight: bold;         /* Texto em negrito */
+    font-size: 1rem;           /* Tamanho da fonte padrão */
+    transition: background-color 0.3s ease; /* Animação suave ao passar o mouse */
+    text-decoration: none;     /* Remove sublinhado se usado em links <a> */
+    display: inline-block;     /* Garante que links se comportem como botões */
+}
+
+/* Efeito ao passar o mouse (Hover) */
+.botao:hover {
+    background-color: #c0392b; /* Escurece o vermelho */
+}
+
+/* --- Input de Formulário Padrão --- */
+.input-padrao {
+    margin-top: 10px;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+    width: 100%;            /* Ocupa toda a largura disponível */
+    padding: 10px;          /* Espaço interno para digitação */
+    border: 1px solid #ccc; /* Borda fina e cinza */
+    border-radius: 4px;     /* Cantos arredondados */
+    margin-bottom: 15px;    /* Espaço para o próximo elemento */
+    font-family: inherit;   /* Usa a mesma fonte do corpo do site */
+}
+
+/* =========================================
+   4. ESTRUTURA DE LAYOUT
+   (Grandes blocos: Cabeçalho, Conteúdo, Rodapé)
+   ========================================= */
+header {
+    background-color: #2c3e50; /* Fundo azul escuro */
+    color: rgb(255, 255, 255); /* Texto branco */
+    padding: 20px;
+    text-align: center;        /* Centraliza título e menu */
+}
+
+main {
+    max-width: 800px;          /* Largura máxima para não esticar demais em telas grandes */
+    margin: 30px auto;         /* 'auto' nas laterais centraliza o bloco na tela */
+    padding: 30px;             /* Espaçamento interno do cartão branco */
+    background-color: white;   /* Fundo branco */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombra suave para dar profundidade */
+    border-radius: 8px;        /* Cantos arredondados do container principal */
+    animation: aparecer 0.8s ease-out; /* Cantos arredondados do container principal */
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #2c3e50; /* Mesmo azul do header */
+    color: #ecf0f1;            /* Texto cinza quase branco */
+    font-size: 0.9rem;         /* Fonte levemente menor que o padrão */
+    margin-top: 40px;          /* Afasta do conteúdo principal */
+}
+
+/* =========================================
+   5. ESTILOS ESPECÍFICOS (PÁGINAS)
+   (Regras que só existem em lugares específicos)
+   ========================================= */
+
+/* --- Seção "Sobre Mim" (Foto + Texto lado a lado) --- */
+.perfil-container {
+    display: flex;           /* Ativa o Flexbox (Layout Flexível) */
+    align-items: center;     /* Alinha verticalmente pelo centro */
+    gap: 20px;               /* Cria um espaço (fosso) entre a foto e o texto */
+}
+
+/* --- Foto de Perfil Redonda --- */
+.minha-foto {
+    border-radius: 50%;            /* Transforma o quadrado em círculo perfeito */
+    border: 2px solid #e74c3c;     /* Borda vermelha para destaque */
+    width: 150px;                  /* Largura fixa */
+    height: 150px;                 /* Altura fixa igual largura = quadrado */
+    object-fit: cover;             /* Corta a imagem se necessário para não deformar o rosto */
+}
+
+/* =========================================
+   6. RESPONSIVIDADE (MEDIA QUERIES)
+   (Adaptações para celular)
+   ========================================= */
+
+/* Quando a tela for MENOR que 768px (Tablets e Celulares) */
+@media (max-width: 768px) {
+
+    /* 1. O Layout Principal (Foto + Texto) */
+    .perfil-container {
+        flex-direction: column; /* Em vez de lado a lado, fica um em cima do outro */
+        text-align: center;     /* Centraliza o texto */
+    }
+
+    /* 2. Ajuste na Foto */
+    .minha-foto {
+        width: 120px;  /* Diminui um pouco a foto */
+        height: 120px;
+        margin-bottom: 15px; /* Empurra o texto para baixo */
+    }
+
+    /* 3. Ajuste no Título Geral */
+    h1 {
+        font-size: 1.8rem; /* Diminui o título para não quebrar a linha */
+    }
+
+    /* 4. Botões do Menu */
+    nav {
+        display: flex;
+        flex-direction: column; /* Botões um em cima do outro para facilitar o clique */
+        gap: 10px; /* Espaço entre os botões */
+    }
+    
+    .botao {
+        width: 100%; /* Botão ocupa a largura toda (melhor para o dedo) */
+        display: block; /* Garante que o botão respeite a largura */
+        box-sizing: border-box; /* Garante que o padding não estoure a tela */
+    }
+}
+/* =========================================
+   7. TEMA ESCURO
+   ========================================= */
+body.modo-escuro {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+/* Quando estiver em modo escuro, muda a cor dos blocos brancos */
+body.modo-escuro main, 
+body.modo-escuro header, 
+body.modo-escuro footer {
+    background-color: #2c3e50; /* Já era escuro, mantém */
+    color: white;
+}
+
+body.modo-escuro main {
+    background-color: #333; /* Cartão principal escuro */
+}
+/* 1. Corrige o Título H2 */
+/* Antes era azul escuro (#2c3e50), agora será branco para aparecer no fundo escuro */
+body.modo-escuro h2 {
+    color: #ecf0f1; 
+    border-bottom: 2px solid #e74c3c; /* Mantém a linha vermelha */
+}
+
+/* 2. Corrige a Lista de Hobbies */
+/* Antes o fundo era claro (#ecf0f1), agora será cinza chumbo (#444) */
+body.modo-escuro li {
+    background-color: #444; /* Um cinza um pouco mais claro que o fundo principal para destacar */
+    color: #ffffff;         /* Texto branco */
+    border-left: 5px solid #3498db; /* Mantém o detalhe azul */
+}
+
+/* 3. Ajuste extra para Links (caso tenha algum solto no texto) */
+body.modo-escuro a {
+    color: #3498db; /* Azul claro para links ficarem visíveis */
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Começa 20px para baixo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Termina na posição original */
+    }
+}
